@@ -1,4 +1,5 @@
 import app from 'flarum/admin/app';
+import Select from 'flarum/common/components/Select';
 
 function ordinal(n) {
   let s = ['th', 'st', 'nd', 'rd'];
@@ -594,32 +595,32 @@ let ScheduleSection = {
   },
 };
 
+// Core's Select (it draws the caret). Option keys that look like numbers get
+// re-sorted by JavaScript, so such settings pass `prefix` and key their options
+// with it ('v1', 'v0'); the stored value stays the plain one.
 let SelectSetting = {
   oninit: function (vnode) {
-    vnode.state.value = getSettingVal(vnode.attrs.settingKey, '');
-    vnode.state.saving = false;
+    vnode.state.value = String(getSettingVal(vnode.attrs.settingKey, ''));
   },
   view: function (vnode) {
     let a = vnode.attrs;
     let s = vnode.state;
+    let prefix = a.prefix || '';
     return m(
       'div',
       { className: 'Form-group', style: 'margin-bottom:20px;' },
       m('label', { className: 'label', style: 'font-weight:600;display:block;margin-bottom:4px;' }, a.label),
       a.help ? m('p', { className: 'helpText', style: 'margin-bottom:6px;' }, a.help) : null,
       m(
-        'select',
-        {
-          className: 'FormControl Select-input',
-          value: s.value,
-          style: 'max-width:260px;padding-bottom:8px;height:auto;line-height:1.4;',
-          onchange: function (e) {
-            s.value = e.target.value;
-            saveSetting(a.settingKey, e.target.value);
+        'div',
+        { style: 'max-width:260px;' },
+        m(Select, {
+          options: a.options,
+          value: prefix + s.value,
+          onchange: function (value) {
+            s.value = value.slice(prefix.length);
+            saveSetting(a.settingKey, s.value);
           },
-        },
-        Object.keys(a.options).map(function (k) {
-          return m('option', { value: k, selected: s.value === k }, a.options[k]);
         })
       )
     );
@@ -1192,9 +1193,10 @@ let SettingsTab = {
                   settingKey: 'ernestdefoe-digest-mail.show_excerpts',
                   label: tr('ernestdefoe-digest-mail.admin.style.excerpts_label'),
                   help: tr('ernestdefoe-digest-mail.admin.style.excerpts_help'),
+                  prefix: 'v',
                   options: {
-                    '1': tr('ernestdefoe-digest-mail.admin.style.excerpts_show'),
-                    '0': tr('ernestdefoe-digest-mail.admin.style.excerpts_hide'),
+                    v1: tr('ernestdefoe-digest-mail.admin.style.excerpts_show'),
+                    v0: tr('ernestdefoe-digest-mail.admin.style.excerpts_hide'),
                   },
                 }),
               ]

@@ -16,7 +16,7 @@
                     <div class="t-muted" style="font-size:13px; color:{{ $c['textMuted'] }}; margin-top:3px;">{{ e($g['title']) }}</div>
                     <div class="t-muted" style="font-size:12px; color:{{ $c['textMuted'] }}; margin-top:6px;">
                         &#9203; {{ $translator->trans('ernestdefoe-digest-mail.email.giveaways.ends', ['{when}' => $g['endsAt']->diffForHumans()]) }}
-                        &nbsp;&middot;&nbsp; {{ $translator->trans('ernestdefoe-digest-mail.email.giveaways.entrants', ['{count}' => $g['entrantCount']]) }}
+                        &nbsp;&middot;&nbsp; {{-- Filled in after translating: core's mail translator restores a value of 0 as empty. --}}{!! $tr('ernestdefoe-digest-mail.email.giveaways.entrants', ['{count}' => (int) $g['entrantCount']]) !!}
                     </div>
                 </td>
             </tr>

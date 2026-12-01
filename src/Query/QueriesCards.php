@@ -60,6 +60,9 @@ trait QueriesCards
                 if ($likesOn) {
                     $query->withCount('likes');
                 }
+                if ($this->spoilerShieldOn()) {
+                    $query->whereNull('posts.spoiler_position');
+                }
             };
         }
         if ($tagsOn) {
@@ -99,11 +102,12 @@ trait QueriesCards
             return [];
         }
 
-        $posts = Post::whereVisibleTo($actor)
+        $posts = $this->withoutSpoilers(Post::whereVisibleTo($actor), 'posts')
             ->where('posts.type', 'comment')
             ->where('posts.number', '>', 1)
             ->where('posts.created_at', '>=', $since)
             ->whereNull('posts.hidden_at')
+            ->whereHas('discussion', fn ($query) => $this->withoutSpoilers($query))
             ->whereHas('likes')
             ->withCount('likes')
             ->with(['user', 'discussion'])

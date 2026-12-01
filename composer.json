@@ -44,7 +44,8 @@
       },
       "optional-dependencies": [
         "flarum/likes",
-        "flarum/tags"
+        "flarum/tags",
+        "ernestdefoe/spoiler-shield"
       ]
     }
   },
@@ -52,7 +53,8 @@
     "flarum/phpstan": "^2.0",
     "flarum/testing": "^2.0",
     "flarum/likes": "^2.0",
-    "flarum/tags": "^2.0"
+    "flarum/tags": "^2.0",
+    "ernestdefoe/spoiler-shield": "^1.0"
   },
   "scripts": {
     "test": [

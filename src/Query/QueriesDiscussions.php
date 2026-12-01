@@ -36,7 +36,7 @@ trait QueriesDiscussions
             return null;
         }
 
-        return Discussion::whereVisibleTo($actor)
+        return $this->withoutSpoilers(Discussion::whereVisibleTo($actor))
             ->where('discussions.id', $id)
             ->whereNull('discussions.hidden_at')
             ->with(['user', 'lastPostedUser'])
@@ -49,7 +49,7 @@ trait QueriesDiscussions
 
     public function getNewDiscussions(User $actor, Carbon $since, int $limit): Collection
     {
-        return Discussion::whereVisibleTo($actor)
+        return $this->withoutSpoilers(Discussion::whereVisibleTo($actor))
             ->select([
                 'discussions.id',
                 'discussions.title',
@@ -83,7 +83,7 @@ trait QueriesDiscussions
         // (TIMESTAMPDIFF is MySQL-only; PG/SQLite differ), so we pull a bounded
         // candidate set for the digest window and rank in PHP. The window itself
         // (last_posted_at >= since) keeps the candidate set small.
-        $candidates = Discussion::whereVisibleTo($actor)
+        $candidates = $this->withoutSpoilers(Discussion::whereVisibleTo($actor))
             ->select([
                 'discussions.id',
                 'discussions.title',
@@ -144,9 +144,32 @@ trait QueriesDiscussions
         return $this->unreadQuery($actor, $since)->count();
     }
 
+    /**
+     * Spoiler Shield hides a marked discussion or post from each member until
+     * they have reached its place in the book, show or game. A digest's
+     * sections are built once for every recipient, so with Spoiler Shield on
+     * the digest only ever mails discussions and posts that carry no mark at
+     * all: an allow-list, so the gate holds in the inbox too (titles, excerpts
+     * and best replies), at no extra query per recipient. Members who are past
+     * a mark read those discussions on the forum, not in the digest.
+     *
+     * @template T of Builder
+     * @param T $query
+     * @return T
+     */
+    private function withoutSpoilers(Builder $query, string $table = 'discussions'): Builder
+    {
+        return $this->spoilerShieldOn() ? $query->whereNull($table.'.spoiler_position') : $query;
+    }
+
+    private function spoilerShieldOn(): bool
+    {
+        return $this->extensions->isEnabled('ernestdefoe-spoiler-shield');
+    }
+
     private function unreadQuery(User $actor, Carbon $since): Builder
     {
-        return Discussion::whereVisibleTo($actor)
+        return $this->withoutSpoilers(Discussion::whereVisibleTo($actor))
             ->leftJoin('discussion_user as du', function ($join) use ($actor) {
                 $join->on('du.discussion_id', '=', 'discussions.id')
                      ->where('du.user_id', '=', $actor->id);

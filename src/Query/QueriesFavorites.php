@@ -152,8 +152,8 @@ trait QueriesFavorites
 
         // Eager-load discussion authors, filtered to what the actor can see
         $discIds = array_keys($scored);
-        $discussions = Discussion::whereIn('id', $discIds)
-            ->whereVisibleTo($actor)
+        $discussions = $this->withoutSpoilers(Discussion::whereIn('id', $discIds)
+            ->whereVisibleTo($actor))
             ->with('user')
             ->get()
             ->keyBy('id');
