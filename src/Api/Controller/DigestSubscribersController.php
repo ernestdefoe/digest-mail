@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Api\Controller;
+namespace ErnestDefoe\DigestMail\Api\Controller;
 
 use Flarum\Http\RequestUtil;
 use Flarum\Locale\TranslatorInterface;

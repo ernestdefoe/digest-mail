@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Controller;
+namespace ErnestDefoe\DigestMail\Controller;
 
 use Flarum\User\User;
 use Illuminate\Support\Arr;
@@ -8,7 +8,7 @@ use Laminas\Diactoros\Response\EmptyResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-use Resofire\DigestMail\Token\UnsubscribeToken;
+use ErnestDefoe\DigestMail\Token\UnsubscribeToken;
 
 /**
  * POST /digest/unsubscribe?token=… — one-click unsubscribe (RFC 8058).

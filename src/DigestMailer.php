@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail;
+namespace ErnestDefoe\DigestMail;
 
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\Translator;
@@ -10,7 +10,7 @@ use Flarum\User\User;
 use Illuminate\Contracts\Mail\Mailer;
 use Illuminate\Contracts\View\Factory as ViewFactory;
 use Illuminate\Mail\Message;
-use Resofire\DigestMail\View\TemplateData;
+use ErnestDefoe\DigestMail\View\TemplateData;
 
 class DigestMailer
 {

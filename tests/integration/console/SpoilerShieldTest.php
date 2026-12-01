@@ -1,13 +1,13 @@
 <?php
 
-namespace Resofire\DigestMail\Tests\integration\console;
+namespace ErnestDefoe\DigestMail\Tests\integration\console;
 
 use Carbon\Carbon;
 use Flarum\Testing\integration\ConsoleTestCase;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
-use Resofire\DigestMail\Tests\integration\SeedsDigest;
+use ErnestDefoe\DigestMail\Tests\integration\SeedsDigest;
 
 /**
  * With Spoiler Shield on, nothing it marks reaches an inbox: not the title of

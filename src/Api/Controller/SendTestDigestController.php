@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Api\Controller;
+namespace ErnestDefoe\DigestMail\Api\Controller;
 
 use Flarum\Http\RequestUtil;
 use Flarum\Locale\TranslatorInterface;
@@ -11,9 +11,9 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Psr\Log\LoggerInterface;
-use Resofire\DigestMail\DigestMailer;
-use Resofire\DigestMail\DigestQuery;
-use Resofire\DigestMail\Token\UnsubscribeTokenGenerator;
+use ErnestDefoe\DigestMail\DigestMailer;
+use ErnestDefoe\DigestMail\DigestQuery;
+use ErnestDefoe\DigestMail\Token\UnsubscribeTokenGenerator;
 
 /**
  * POST /api/ernestdefoe/digest-mail/test-send.

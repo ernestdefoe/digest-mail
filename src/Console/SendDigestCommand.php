@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Console;
+namespace ErnestDefoe\DigestMail\Console;
 
 use Carbon\Carbon;
 use Flarum\Settings\SettingsRepositoryInterface;
@@ -8,11 +8,11 @@ use Flarum\User\User;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Contracts\Queue\Queue;
-use Resofire\DigestMail\DigestContent;
-use Resofire\DigestMail\DigestMailer;
-use Resofire\DigestMail\DigestQuery;
-use Resofire\DigestMail\DigestSendLog;
-use Resofire\DigestMail\Job\SendDigestJob;
+use ErnestDefoe\DigestMail\DigestContent;
+use ErnestDefoe\DigestMail\DigestMailer;
+use ErnestDefoe\DigestMail\DigestQuery;
+use ErnestDefoe\DigestMail\DigestSendLog;
+use ErnestDefoe\DigestMail\Job\SendDigestJob;
 
 /**
  * Console command that drives the entire digest send cycle.

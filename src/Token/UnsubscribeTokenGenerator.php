@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Token;
+namespace ErnestDefoe\DigestMail\Token;
 
 use Carbon\Carbon;
 use Flarum\User\User;

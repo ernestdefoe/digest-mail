@@ -1,9 +1,9 @@
 <?php
 
-namespace Resofire\DigestMail\View;
+namespace ErnestDefoe\DigestMail\View;
 
 use Flarum\Settings\SettingsRepositoryInterface;
-use Resofire\DigestMail\DigestContent;
+use ErnestDefoe\DigestMail\DigestContent;
 
 /**
  * The colors, helpers and per-section data both digest styles share.

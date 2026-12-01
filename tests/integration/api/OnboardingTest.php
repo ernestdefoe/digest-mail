@@ -1,11 +1,11 @@
 <?php
 
-namespace Resofire\DigestMail\Tests\integration\api;
+namespace ErnestDefoe\DigestMail\Tests\integration\api;
 
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use PHPUnit\Framework\Attributes\Test;
-use Resofire\DigestMail\Tests\integration\SeedsDigest;
+use ErnestDefoe\DigestMail\Tests\integration\SeedsDigest;
 
 /**
  * What happens to a member's digest when their account is activated — here

@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Controller;
+namespace ErnestDefoe\DigestMail\Controller;
 
 use Flarum\Http\Controller\AbstractHtmlController;
 use Flarum\Http\UrlGenerator;
@@ -13,7 +13,7 @@ use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response\RedirectResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use Resofire\DigestMail\Token\UnsubscribeToken;
+use ErnestDefoe\DigestMail\Token\UnsubscribeToken;
 
 /**
  * Handles GET /digest/unsubscribe?token=...

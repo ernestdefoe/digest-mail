@@ -1,13 +1,13 @@
 <?php
 
-namespace Resofire\DigestMail\Tests\integration\api;
+namespace ErnestDefoe\DigestMail\Tests\integration\api;
 
 use Carbon\Carbon;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
-use Resofire\DigestMail\Tests\integration\SeedsDigest;
+use ErnestDefoe\DigestMail\Tests\integration\SeedsDigest;
 
 class AdminEndpointsTest extends TestCase
 {

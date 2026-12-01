@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Console;
+namespace ErnestDefoe\DigestMail\Console;
 
 use Carbon\Carbon;
 

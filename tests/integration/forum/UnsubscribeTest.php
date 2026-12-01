@@ -1,12 +1,12 @@
 <?php
 
-namespace Resofire\DigestMail\Tests\integration\forum;
+namespace ErnestDefoe\DigestMail\Tests\integration\forum;
 
 use Carbon\Carbon;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use PHPUnit\Framework\Attributes\Test;
-use Resofire\DigestMail\Tests\integration\SeedsDigest;
+use ErnestDefoe\DigestMail\Tests\integration\SeedsDigest;
 
 /**
  * The link at the foot of every digest. The signed token is the only

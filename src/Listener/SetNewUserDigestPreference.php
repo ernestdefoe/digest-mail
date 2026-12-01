@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Listener;
+namespace ErnestDefoe\DigestMail\Listener;
 
 use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\User\Event\Activated;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Query;
+namespace ErnestDefoe\DigestMail\Query;
 
 /**
  * QueriesAwards: extracted from DigestQuery to keep each integration's digest queries

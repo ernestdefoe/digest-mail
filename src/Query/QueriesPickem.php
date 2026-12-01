@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Query;
+namespace ErnestDefoe\DigestMail\Query;
 
 use Carbon\Carbon;
 use Flarum\User\User;

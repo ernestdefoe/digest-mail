@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Api\Controller;
+namespace ErnestDefoe\DigestMail\Api\Controller;
 
 use Flarum\Http\RequestUtil;
 use Flarum\User\Exception\PermissionDeniedException;
@@ -9,9 +9,9 @@ use Laminas\Diactoros\Response\HtmlResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-use Resofire\DigestMail\DigestMailer;
-use Resofire\DigestMail\DigestQuery;
-use Resofire\DigestMail\Token\UnsubscribeTokenGenerator;
+use ErnestDefoe\DigestMail\DigestMailer;
+use ErnestDefoe\DigestMail\DigestQuery;
+use ErnestDefoe\DigestMail\Token\UnsubscribeTokenGenerator;
 
 /**
  * GET /api/ernestdefoe/digest-mail/preview?frequency=weekly&theme=auto&style=discourse.

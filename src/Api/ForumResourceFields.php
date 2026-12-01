@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Api;
+namespace ErnestDefoe\DigestMail\Api;
 
 use Flarum\Api\Context;
 use Flarum\Api\Schema;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Tests\integration;
+namespace ErnestDefoe\DigestMail\Tests\integration;
 
 use Carbon\Carbon;
 use Flarum\Extend;

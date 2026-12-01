@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail;
+namespace ErnestDefoe\DigestMail;
 
 use Carbon\Carbon;
 use Flarum\Extension\ExtensionManager;
@@ -16,16 +16,16 @@ use Psr\Log\LoggerInterface;
  */
 class DigestQuery
 {
-    use \Resofire\DigestMail\Query\QueriesDiscussions;
-    use \Resofire\DigestMail\Query\QueriesBadges;
-    use \Resofire\DigestMail\Query\QueriesLeaderboard;
-    use \Resofire\DigestMail\Query\QueriesPickem;
-    use \Resofire\DigestMail\Query\QueriesPicks;
-    use \Resofire\DigestMail\Query\QueriesGamepedia;
-    use \Resofire\DigestMail\Query\QueriesFavorites;
-    use \Resofire\DigestMail\Query\QueriesAwards;
-    use \Resofire\DigestMail\Query\QueriesGiveaways;
-    use \Resofire\DigestMail\Query\QueriesCards;
+    use \ErnestDefoe\DigestMail\Query\QueriesDiscussions;
+    use \ErnestDefoe\DigestMail\Query\QueriesBadges;
+    use \ErnestDefoe\DigestMail\Query\QueriesLeaderboard;
+    use \ErnestDefoe\DigestMail\Query\QueriesPickem;
+    use \ErnestDefoe\DigestMail\Query\QueriesPicks;
+    use \ErnestDefoe\DigestMail\Query\QueriesGamepedia;
+    use \ErnestDefoe\DigestMail\Query\QueriesFavorites;
+    use \ErnestDefoe\DigestMail\Query\QueriesAwards;
+    use \ErnestDefoe\DigestMail\Query\QueriesGiveaways;
+    use \ErnestDefoe\DigestMail\Query\QueriesCards;
 
     public function __construct(
         private SettingsRepositoryInterface $settings,

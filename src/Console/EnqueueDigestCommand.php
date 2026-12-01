@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Console;
+namespace ErnestDefoe\DigestMail\Console;
 
 use Carbon\Carbon;
 use Flarum\Settings\SettingsRepositoryInterface;
@@ -8,9 +8,9 @@ use Flarum\User\User;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Contracts\Queue\Queue;
-use Resofire\DigestMail\DigestMailer;
-use Resofire\DigestMail\DigestQuery;
-use Resofire\DigestMail\Job\SendDigestJob;
+use ErnestDefoe\DigestMail\DigestMailer;
+use ErnestDefoe\DigestMail\DigestQuery;
+use ErnestDefoe\DigestMail\Job\SendDigestJob;
 
 /**
  * Two-phase digest enqueue command.

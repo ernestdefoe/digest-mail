@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Api\Controller;
+namespace ErnestDefoe\DigestMail\Api\Controller;
 
 use Carbon\Carbon;
 use Flarum\Http\RequestUtil;
@@ -10,7 +10,7 @@ use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-use Resofire\DigestMail\Token\UnsubscribeToken;
+use ErnestDefoe\DigestMail\Token\UnsubscribeToken;
 
 /**
  * GET /api/ernestdefoe/digest-mail/check-token?token=...

@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail\Api\Controller;
+namespace ErnestDefoe\DigestMail\Api\Controller;
 
 use Flarum\Foundation\Paths;
 use Flarum\Http\RequestUtil;
@@ -11,7 +11,7 @@ use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-use Resofire\DigestMail\DigestSendLog;
+use ErnestDefoe\DigestMail\DigestSendLog;
 
 class DigestStatsController implements RequestHandlerInterface
 {

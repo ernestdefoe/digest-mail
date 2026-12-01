@@ -1,13 +1,13 @@
 <?php
 
-namespace Resofire\DigestMail\Tests\integration\console;
+namespace ErnestDefoe\DigestMail\Tests\integration\console;
 
 use Carbon\Carbon;
 use Flarum\Testing\integration\ConsoleTestCase;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use PHPUnit\Framework\Attributes\Test;
-use Resofire\DigestMail\DigestQuery;
-use Resofire\DigestMail\Tests\integration\SeedsDigest;
+use ErnestDefoe\DigestMail\DigestQuery;
+use ErnestDefoe\DigestMail\Tests\integration\SeedsDigest;
 
 /**
  * digest:send picks out who is due and mails each of them. The queue is the

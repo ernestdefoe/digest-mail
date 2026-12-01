@@ -1,6 +1,6 @@
 <?php
 
-namespace Resofire\DigestMail;
+namespace ErnestDefoe\DigestMail;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
