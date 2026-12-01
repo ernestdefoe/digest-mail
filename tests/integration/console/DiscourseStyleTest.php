@@ -125,6 +125,8 @@ class DiscourseStyleTest extends ConsoleTestCase
         // 19 more discussions, each tagged, with a liked first post and a liked reply.
         $now = Carbon::now()->subHours(3);
         for ($id = 10; $id < 29; $id++) {
+            // A minute apart, so the newest (28) is first in every database's order.
+            $now = Carbon::now()->subHours(3)->addMinutes($id);
             $db->table('discussions')->insert(['id' => $id, 'title' => "Discussion $id", 'slug' => "d$id", 'user_id' => 2, 'created_at' => $now, 'last_posted_at' => $now,
                 'last_posted_user_id' => 2, 'comment_count' => 2, 'participant_count' => 2]);
             $db->table('posts')->insert([
