@@ -4,9 +4,9 @@ namespace Resofire\DigestMail;
 
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\Translator;
+use Flarum\Mail\SafeSubstitution;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\User\User;
-use Flarum\Mail\SafeSubstitution;
 use Illuminate\Contracts\Mail\Mailer;
 use Illuminate\Contracts\View\Factory as ViewFactory;
 use Illuminate\Mail\Message;

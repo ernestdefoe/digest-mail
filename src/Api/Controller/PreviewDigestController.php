@@ -14,7 +14,7 @@ use Resofire\DigestMail\DigestQuery;
 use Resofire\DigestMail\Token\UnsubscribeTokenGenerator;
 
 /**
- * GET /api/ernestdefoe/digest-mail/preview?frequency=weekly&theme=auto&style=discourse
+ * GET /api/ernestdefoe/digest-mail/preview?frequency=weekly&theme=auto&style=discourse.
  *
  * Admin-only. Shows the admin's own digest in the browser exactly as it would
  * be mailed, in the saved style or the one named by ?style=, so a style can be

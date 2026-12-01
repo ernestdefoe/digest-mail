@@ -179,7 +179,7 @@ trait QueriesCards
         if (mb_strlen($text) > $max) {
             $cut = mb_substr($text, 0, $max);
             $space = mb_strrpos($cut, ' ');
-            $text = rtrim($space > $max * 0.6 ? mb_substr($cut, 0, $space) : $cut, " ,.;:-").'…';
+            $text = rtrim($space > $max * 0.6 ? mb_substr($cut, 0, $space) : $cut, ' ,.;:-').'…';
         }
 
         return $text;
