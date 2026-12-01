@@ -3,11 +3,11 @@
 namespace ErnestDefoe\DigestMail\Tests\integration\console;
 
 use Carbon\Carbon;
+use ErnestDefoe\DigestMail\DigestQuery;
+use ErnestDefoe\DigestMail\Tests\integration\SeedsDigest;
 use Flarum\Testing\integration\ConsoleTestCase;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use PHPUnit\Framework\Attributes\Test;
-use ErnestDefoe\DigestMail\DigestQuery;
-use ErnestDefoe\DigestMail\Tests\integration\SeedsDigest;
 
 /**
  * digest:send picks out who is due and mails each of them. The queue is the

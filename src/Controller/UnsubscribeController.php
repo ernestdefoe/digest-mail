@@ -2,6 +2,7 @@
 
 namespace ErnestDefoe\DigestMail\Controller;
 
+use ErnestDefoe\DigestMail\Token\UnsubscribeToken;
 use Flarum\Http\Controller\AbstractHtmlController;
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\Translator;
@@ -13,7 +14,6 @@ use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response\RedirectResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use ErnestDefoe\DigestMail\Token\UnsubscribeToken;
 
 /**
  * Handles GET /digest/unsubscribe?token=...

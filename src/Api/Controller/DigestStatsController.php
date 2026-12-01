@@ -2,6 +2,7 @@
 
 namespace ErnestDefoe\DigestMail\Api\Controller;
 
+use ErnestDefoe\DigestMail\DigestSendLog;
 use Flarum\Foundation\Paths;
 use Flarum\Http\RequestUtil;
 use Flarum\Settings\SettingsRepositoryInterface;
@@ -11,7 +12,6 @@ use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-use ErnestDefoe\DigestMail\DigestSendLog;
 
 class DigestStatsController implements RequestHandlerInterface
 {

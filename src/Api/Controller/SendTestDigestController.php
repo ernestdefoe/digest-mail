@@ -2,6 +2,9 @@
 
 namespace ErnestDefoe\DigestMail\Api\Controller;
 
+use ErnestDefoe\DigestMail\DigestMailer;
+use ErnestDefoe\DigestMail\DigestQuery;
+use ErnestDefoe\DigestMail\Token\UnsubscribeTokenGenerator;
 use Flarum\Http\RequestUtil;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\Exception\PermissionDeniedException;
@@ -11,9 +14,6 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Psr\Log\LoggerInterface;
-use ErnestDefoe\DigestMail\DigestMailer;
-use ErnestDefoe\DigestMail\DigestQuery;
-use ErnestDefoe\DigestMail\Token\UnsubscribeTokenGenerator;
 
 /**
  * POST /api/ernestdefoe/digest-mail/test-send.

@@ -2,13 +2,13 @@
 
 namespace ErnestDefoe\DigestMail\Controller;
 
+use ErnestDefoe\DigestMail\Token\UnsubscribeToken;
 use Flarum\User\User;
 use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response\EmptyResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-use ErnestDefoe\DigestMail\Token\UnsubscribeToken;
 
 /**
  * POST /digest/unsubscribe?token=… — one-click unsubscribe (RFC 8058).

@@ -1,12 +1,5 @@
 <?php
 
-use Flarum\Api\Context;
-use Flarum\Api\Resource;
-use Flarum\Api\Schema;
-use Flarum\Extend;
-use Flarum\User\Event\Activated;
-use Flarum\User\User;
-use Illuminate\Console\Scheduling\Event;
 use ErnestDefoe\DigestMail\Api\Controller\CheckTokenController;
 use ErnestDefoe\DigestMail\Api\Controller\DigestStatsController;
 use ErnestDefoe\DigestMail\Api\Controller\DigestSubscribersController;
@@ -18,6 +11,13 @@ use ErnestDefoe\DigestMail\Console\SendDigestCommand;
 use ErnestDefoe\DigestMail\Controller\OneClickUnsubscribeController;
 use ErnestDefoe\DigestMail\Controller\UnsubscribeController;
 use ErnestDefoe\DigestMail\Listener\SetNewUserDigestPreference;
+use Flarum\Api\Context;
+use Flarum\Api\Resource;
+use Flarum\Api\Schema;
+use Flarum\Extend;
+use Flarum\User\Event\Activated;
+use Flarum\User\User;
+use Illuminate\Console\Scheduling\Event;
 
 return [
     // -------------------------------------------------------------------------

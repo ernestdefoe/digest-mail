@@ -3,6 +3,7 @@
 namespace ErnestDefoe\DigestMail\Api\Controller;
 
 use Carbon\Carbon;
+use ErnestDefoe\DigestMail\Token\UnsubscribeToken;
 use Flarum\Http\RequestUtil;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\Exception\PermissionDeniedException;
@@ -10,7 +11,6 @@ use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-use ErnestDefoe\DigestMail\Token\UnsubscribeToken;
 
 /**
  * GET /api/ernestdefoe/digest-mail/check-token?token=...

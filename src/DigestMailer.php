@@ -2,6 +2,7 @@
 
 namespace ErnestDefoe\DigestMail;
 
+use ErnestDefoe\DigestMail\View\TemplateData;
 use Flarum\Http\UrlGenerator;
 use Flarum\Locale\Translator;
 use Flarum\Mail\SafeSubstitution;
@@ -10,7 +11,6 @@ use Flarum\User\User;
 use Illuminate\Contracts\Mail\Mailer;
 use Illuminate\Contracts\View\Factory as ViewFactory;
 use Illuminate\Mail\Message;
-use ErnestDefoe\DigestMail\View\TemplateData;
 
 class DigestMailer
 {

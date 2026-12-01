@@ -3,13 +3,13 @@
 namespace ErnestDefoe\DigestMail\Job;
 
 use Carbon\Carbon;
+use ErnestDefoe\DigestMail\DigestMailer;
+use ErnestDefoe\DigestMail\DigestQuery;
+use ErnestDefoe\DigestMail\Token\UnsubscribeTokenGenerator;
 use Flarum\Queue\AbstractJob;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Psr\Log\LoggerInterface;
-use ErnestDefoe\DigestMail\DigestMailer;
-use ErnestDefoe\DigestMail\DigestQuery;
-use ErnestDefoe\DigestMail\Token\UnsubscribeTokenGenerator;
 use Throwable;
 
 /**

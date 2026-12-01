@@ -2,8 +2,8 @@
 
 namespace ErnestDefoe\DigestMail\View;
 
-use Flarum\Settings\SettingsRepositoryInterface;
 use ErnestDefoe\DigestMail\DigestContent;
+use Flarum\Settings\SettingsRepositoryInterface;
 
 /**
  * The colors, helpers and per-section data both digest styles share.

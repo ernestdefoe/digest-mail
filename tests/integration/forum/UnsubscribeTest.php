@@ -3,10 +3,10 @@
 namespace ErnestDefoe\DigestMail\Tests\integration\forum;
 
 use Carbon\Carbon;
+use ErnestDefoe\DigestMail\Tests\integration\SeedsDigest;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use PHPUnit\Framework\Attributes\Test;
-use ErnestDefoe\DigestMail\Tests\integration\SeedsDigest;
 
 /**
  * The link at the foot of every digest. The signed token is the only

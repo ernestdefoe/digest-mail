@@ -3,11 +3,11 @@
 namespace ErnestDefoe\DigestMail\Tests\integration\api;
 
 use Carbon\Carbon;
+use ErnestDefoe\DigestMail\Tests\integration\SeedsDigest;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
-use ErnestDefoe\DigestMail\Tests\integration\SeedsDigest;
 
 class AdminEndpointsTest extends TestCase
 {
