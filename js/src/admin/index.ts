@@ -1028,6 +1028,24 @@ let TestSendSection = {
               },
             },
             state.loading ? tr('ernestdefoe-digest-mail.admin.test_send.sending_button') : tr('ernestdefoe-digest-mail.admin.test_send.send_button')
+          ),
+          m(
+            'a',
+            {
+              className: 'Button',
+              style: 'margin-left:8px;',
+              target: '_blank',
+              rel: 'noopener',
+              href:
+                app.forum.attribute('apiUrl') +
+                '/ernestdefoe/digest-mail/preview?frequency=' +
+                encodeURIComponent(state.frequency) +
+                '&theme=' +
+                encodeURIComponent(state.theme) +
+                '&style=' +
+                encodeURIComponent(getSettingVal('ernestdefoe-digest-mail.style', 'classic')),
+            },
+            tr('ernestdefoe-digest-mail.admin.test_send.preview_button')
           )
         ),
         state.result
@@ -1038,6 +1056,66 @@ let TestSendSection = {
             )
           : null,
         state.error ? m('div', { className: 'Alert Alert--error', style: 'margin-top:1rem;' }, state.error) : null
+      )
+    );
+  },
+};
+
+// Optional hex color: empty means "use the forum's primary color".
+let ColorSetting = {
+  oninit: function (vnode) {
+    vnode.state.value = getSettingVal(vnode.attrs.settingKey, '');
+  },
+  save: function (vnode, value) {
+    vnode.state.value = value;
+    saveSetting(vnode.attrs.settingKey, value);
+  },
+  view: function (vnode) {
+    let a = vnode.attrs;
+    let s = vnode.state;
+    let valid = /^#[0-9a-fA-F]{6}$/.test(s.value);
+    return m(
+      'div',
+      { className: 'Form-group', style: 'margin-bottom:20px;' },
+      m('label', { className: 'label', style: 'font-weight:600;display:block;margin-bottom:4px;' }, a.label),
+      a.help ? m('p', { className: 'helpText', style: 'margin-bottom:6px;' }, a.help) : null,
+      m(
+        'div',
+        { style: 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;' },
+        m('input', {
+          type: 'color',
+          value: valid ? s.value : a.fallback,
+          style: 'width:44px;height:36px;padding:2px;border:1px solid var(--control-bg);border-radius:6px;background:var(--body-bg);cursor:pointer;',
+          onchange: function (e) {
+            ColorSetting.save(vnode, e.target.value);
+          },
+        }),
+        m('input', {
+          className: 'FormControl',
+          type: 'text',
+          value: s.value,
+          placeholder: a.fallback,
+          style: 'width:120px;',
+          oninput: function (e) {
+            s.value = e.target.value.trim();
+          },
+          onblur: function () {
+            if (s.value === '' || /^#[0-9a-fA-F]{6}$/.test(s.value)) ColorSetting.save(vnode, s.value);
+          },
+        }),
+        s.value
+          ? m(
+              'button',
+              {
+                className: 'Button Button--link',
+                type: 'button',
+                onclick: function () {
+                  ColorSetting.save(vnode, '');
+                },
+              },
+              a.resetLabel
+            )
+          : null
       )
     );
   },
@@ -1068,6 +1146,59 @@ let SettingsTab = {
         m(
           'div',
           { style: 'max-width:600px;margin:0 auto;' },
+          sh(tr('ernestdefoe-digest-mail.admin.sections.email_style')),
+          m(SelectSetting, {
+            settingKey: 'ernestdefoe-digest-mail.style',
+            label: tr('ernestdefoe-digest-mail.admin.style.style_label'),
+            help: tr('ernestdefoe-digest-mail.admin.style.style_help'),
+            options: {
+              classic: tr('ernestdefoe-digest-mail.admin.style.classic'),
+              discourse: tr('ernestdefoe-digest-mail.admin.style.discourse'),
+            },
+          }),
+          getSettingVal('ernestdefoe-digest-mail.style', 'classic') === 'discourse'
+            ? [
+                m(SelectSetting, {
+                  settingKey: 'ernestdefoe-digest-mail.header',
+                  label: tr('ernestdefoe-digest-mail.admin.style.header_label'),
+                  help: tr('ernestdefoe-digest-mail.admin.style.header_help'),
+                  options: {
+                    logo: tr('ernestdefoe-digest-mail.admin.style.header_logo'),
+                    title: tr('ernestdefoe-digest-mail.admin.style.header_title'),
+                  },
+                }),
+                m(ColorSetting, {
+                  settingKey: 'ernestdefoe-digest-mail.accent_color',
+                  label: tr('ernestdefoe-digest-mail.admin.style.accent_label'),
+                  help: tr('ernestdefoe-digest-mail.admin.style.accent_help'),
+                  fallback: app.forum.attribute('themePrimaryColor') || '#4f46e5',
+                  resetLabel: tr('ernestdefoe-digest-mail.admin.style.accent_reset'),
+                }),
+                m(NumberSetting, {
+                  settingKey: 'ernestdefoe-digest-mail.popular_count',
+                  min: 0,
+                  max: 10,
+                  label: tr('ernestdefoe-digest-mail.admin.style.popular_label'),
+                  help: tr('ernestdefoe-digest-mail.admin.style.popular_help'),
+                }),
+                m(NumberSetting, {
+                  settingKey: 'ernestdefoe-digest-mail.best_replies',
+                  min: 0,
+                  max: 10,
+                  label: tr('ernestdefoe-digest-mail.admin.style.best_replies_label'),
+                  help: tr('ernestdefoe-digest-mail.admin.style.best_replies_help'),
+                }),
+                m(SelectSetting, {
+                  settingKey: 'ernestdefoe-digest-mail.show_excerpts',
+                  label: tr('ernestdefoe-digest-mail.admin.style.excerpts_label'),
+                  help: tr('ernestdefoe-digest-mail.admin.style.excerpts_help'),
+                  options: {
+                    '1': tr('ernestdefoe-digest-mail.admin.style.excerpts_show'),
+                    '0': tr('ernestdefoe-digest-mail.admin.style.excerpts_hide'),
+                  },
+                }),
+              ]
+            : null,
           sh(tr('ernestdefoe-digest-mail.admin.sections.content_limits')),
           m(NumberSetting, {
             settingKey: 'ernestdefoe-digest-mail.featured_discussion_id',

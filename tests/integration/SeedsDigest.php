@@ -69,6 +69,17 @@ trait SeedsDigest
         return $this->request($method, (string) parse_url($url, PHP_URL_PATH), $options)->withQueryParams($query);
     }
 
+    /**
+     * The test harness boots without extension locales, so the email would
+     * show raw keys; load this extension's English strings for tests that read
+     * the wording. Boots the app, so call it after every prepareDatabase().
+     */
+    protected function loadEnglish(): void
+    {
+        $this->app()->getContainer()->make(\Flarum\Locale\LocaleManager::class)
+            ->addTranslations('en', __DIR__.'/../../locale/en.yml');
+    }
+
     /** @return list<string> */
     protected function recipients(): array
     {

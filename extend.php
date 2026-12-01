@@ -10,6 +10,7 @@ use Illuminate\Console\Scheduling\Event;
 use Resofire\DigestMail\Api\Controller\CheckTokenController;
 use Resofire\DigestMail\Api\Controller\DigestStatsController;
 use Resofire\DigestMail\Api\Controller\DigestSubscribersController;
+use Resofire\DigestMail\Api\Controller\PreviewDigestController;
 use Resofire\DigestMail\Api\Controller\SendTestDigestController;
 use Resofire\DigestMail\Api\ForumResourceFields;
 use Resofire\DigestMail\Console\EnqueueDigestCommand;
@@ -141,6 +142,14 @@ return [
             '/ernestdefoe/digest-mail/check-token',
             'resofire.digest-mail.check-token',
             CheckTokenController::class
+        )
+        // GET /api/ernestdefoe/digest-mail/preview — admin-only. Answers with the
+        // digest's HTML page as it would be mailed (not JSON:API data), so the
+        // admin can compare the two styles in a browser tab.
+        ->get(
+            '/ernestdefoe/digest-mail/preview',
+            'resofire.digest-mail.preview',
+            PreviewDigestController::class
         ),
 
     // -------------------------------------------------------------------------
@@ -204,6 +213,12 @@ return [
         ->default('ernestdefoe-digest-mail.weekly_day', '1')
         ->default('ernestdefoe-digest-mail.monthly_day', '1')
         ->default('ernestdefoe-digest-mail.onboarding_mode', 'none')
-        ->default('ernestdefoe-digest-mail.onboarding_frequency', 'weekly'),
+        ->default('ernestdefoe-digest-mail.onboarding_frequency', 'weekly')
+        ->default('ernestdefoe-digest-mail.style', 'classic')
+        ->default('ernestdefoe-digest-mail.accent_color', '')
+        ->default('ernestdefoe-digest-mail.header', 'logo')
+        ->default('ernestdefoe-digest-mail.popular_count', '3')
+        ->default('ernestdefoe-digest-mail.best_replies', '2')
+        ->default('ernestdefoe-digest-mail.show_excerpts', '1'),
 
 ];

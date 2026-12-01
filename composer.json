@@ -41,12 +41,18 @@
         "name": "fas fa-newspaper",
         "backgroundColor": "#69c6b9",
         "color": "#1a2744"
-      }
+      },
+      "optional-dependencies": [
+        "flarum/likes",
+        "flarum/tags"
+      ]
     }
   },
   "require-dev": {
     "flarum/phpstan": "^2.0",
-    "flarum/testing": "^2.0"
+    "flarum/testing": "^2.0",
+    "flarum/likes": "^2.0",
+    "flarum/tags": "^2.0"
   },
   "scripts": {
     "test": [

@@ -2,7 +2,6 @@
 
 namespace Resofire\DigestMail\Api\Controller;
 
-use Carbon\Carbon;
 use Flarum\Http\RequestUtil;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\Exception\PermissionDeniedException;
@@ -86,25 +85,8 @@ class SendTestDigestController implements RequestHandlerInterface
         // Build digest content using the actor's own visibility scope so the
         // preview reflects what a real subscriber would see. We look back one
         // full period so there is content to show even on a quiet forum.
-        $since = match ($frequency) {
-            'daily' => Carbon::now('UTC')->subDay(),
-            'weekly' => Carbon::now('UTC')->subWeek(),
-            'monthly' => Carbon::now('UTC')->subMonth(),
-        };
+        $content = $this->query->buildPreview($actor, $frequency, $theme);
 
-        $content = $this->query->buildForUser($actor, $since, $frequency, $theme);
-
-        // If the forum has no content at all in the period, build a minimal
-        // stub so the admin still gets a rendered email to inspect the layout.
-        // We extend the lookback window up to 90 days before giving up.
-        if ($content->isEmpty()) {
-            $extended = Carbon::now('UTC')->subDays(90);
-            $content = $this->query->buildForUser($actor, $extended, $frequency, $theme);
-        }
-
-        // Build a temporary User-like object pointed at the test address.
-        // We use the real actor's account (for permissions/preferences) but
-        // override the email so the mail goes to the test address.
         $testUser = clone $actor;
         $testUser->email = $email;
         $testUser->display_name = $testUser->display_name ?? $testUser->username;

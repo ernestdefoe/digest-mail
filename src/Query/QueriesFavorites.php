@@ -126,7 +126,6 @@ trait QueriesFavorites
                   AND p.hidden_at   IS NULL
                   AND d.hidden_at   IS NULL
                 GROUP BY d.id, d.title, d.slug, d.user_id
-                HAVING like_count >= 1
                 ORDER BY like_count DESC
                 LIMIT {$limit}
             ", [$since_str]);

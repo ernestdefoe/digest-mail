@@ -25,6 +25,7 @@ class DigestQuery
     use \Resofire\DigestMail\Query\QueriesFavorites;
     use \Resofire\DigestMail\Query\QueriesAwards;
     use \Resofire\DigestMail\Query\QueriesGiveaways;
+    use \Resofire\DigestMail\Query\QueriesCards;
 
     public function __construct(
         private SettingsRepositoryInterface $settings,
@@ -140,9 +141,10 @@ class DigestQuery
      * Per-user section (NOT included here):
      *   - unreadDiscussions — joins discussion_user for this specific user
      */
-    public function buildSharedData(Carbon $since): array
+    public function buildSharedData(Carbon $since, ?string $style = null): array
     {
         $actor = $this->memberActor();
+        $style = $this->style($style);
 
         $limitNew = (int) $this->settings->get('ernestdefoe-digest-mail.limit_new', 5);
         $limitHot = (int) $this->settings->get('ernestdefoe-digest-mail.limit_hot', 5);
@@ -156,10 +158,19 @@ class DigestQuery
         $limitResofireGamepedia = (int) $this->settings->get('ernestdefoe-digest-mail.limit_resofire_gamepedia', 5) ?: 5;
         $limitFavorites = (int) $this->settings->get('ernestdefoe-digest-mail.limit_favorites', 6);
 
+        $featured = $this->getFeaturedDiscussion($actor);
+        $new = $this->getNewDiscussions($actor, $since, $limitNew);
+        // The Discourse-inspired style shows the top of the hot list as its
+        // "Popular" cards, so make sure the list is at least that long.
+        $popularCount = $this->popularCount();
+        $hot = $this->getHotDiscussions($actor, $since, $style === 'discourse' ? max($limitHot, $popularCount) : $limitHot);
+
         return [
-            'featuredDiscussion' => $this->getFeaturedDiscussion($actor),
-            'newDiscussions' => $this->getNewDiscussions($actor, $since, $limitNew),
-            'hotDiscussions' => $this->getHotDiscussions($actor, $since, $limitHot),
+            'style' => $style,
+            ...$this->discourseData($style, $actor, $since, $featured, $hot->take($popularCount)->merge($new)),
+            'featuredDiscussion' => $featured,
+            'newDiscussions' => $new,
+            'hotDiscussions' => $hot,
             'newMembers' => $this->getNewMembers($since, $limitMembers),
             'favorites' => $this->getFavoriteDiscussions($actor, $since, $limitFavorites),
             'stats' => $this->getStats($since),
@@ -195,17 +206,24 @@ class DigestQuery
         string $frequency,
         string $theme = 'auto',
         ?array $sharedData = null,
+        ?string $style = null,
     ): DigestContent {
         $limitUnread = (int) $this->settings->get('ernestdefoe-digest-mail.limit_unread', 5);
 
         // Use pre-built shared data if provided, otherwise build inline.
-        $shared = $sharedData ?? $this->buildSharedData($since);
+        $shared = $sharedData ?? $this->buildSharedData($since, $style);
+        $style = $shared['style'] ?? 'classic';
+
+        // The one per-recipient query: Classic lists the unread discussions,
+        // the Discourse-inspired style only shows how many there are.
+        $unread = $style === 'discourse' ? new Collection() : $this->getUnreadDiscussions($actor, $since, $limitUnread);
+        $unreadCount = $style === 'discourse' ? $this->countUnreadDiscussions($actor, $since) : null;
 
         return new DigestContent(
             featuredDiscussion: $shared['featuredDiscussion'],
             newDiscussions: $shared['newDiscussions'],
             hotDiscussions: $shared['hotDiscussions'],
-            unreadDiscussions: $this->getUnreadDiscussions($actor, $since, $limitUnread),
+            unreadDiscussions: $unread,
             newMembers: $shared['newMembers'],
             periodStart: $since,
             frequency: $frequency,
@@ -221,6 +239,72 @@ class DigestQuery
             awards: $shared['awards'],
             theme: $theme,
             sectionOrder: $shared['sectionOrder'],
+            style: $style,
+            cards: $shared['cards'] ?? [],
+            bestReplies: $shared['bestReplies'] ?? [],
+            unreadCount: $unreadCount,
         );
+    }
+
+    /**
+     * Content for the admin's test send and browser preview: the last day,
+     * week or month, or the last 90 days when that period was quiet, so the
+     * admin sees a filled digest on a new or quiet forum.
+     */
+    public function buildPreview(User $actor, string $frequency, string $theme, ?string $style = null): DigestContent
+    {
+        $since = match ($frequency) {
+            'daily' => Carbon::now('UTC')->subDay(),
+            'monthly' => Carbon::now('UTC')->subMonth(),
+            default => Carbon::now('UTC')->subWeek(),
+        };
+
+        $content = $this->buildForUser($actor, $since, $frequency, $theme, null, $style);
+        if ($content->isEmpty()) {
+            $content = $this->buildForUser($actor, Carbon::now('UTC')->subDays(90), $frequency, $theme, null, $style);
+        }
+
+        return $content;
+    }
+
+    /**
+     * Card data and best replies, which only the Discourse-inspired style shows.
+     *
+     * @param Collection<int, \Flarum\Discussion\Discussion> $shown the popular and new discussions
+     * @return array{cards: array<int, array<string, mixed>>, bestReplies: list<array<string, mixed>>}
+     */
+    private function discourseData(string $style, User $actor, Carbon $since, ?\Flarum\Discussion\Discussion $featured, Collection $shown): array
+    {
+        if ($style !== 'discourse') {
+            return ['cards' => [], 'bestReplies' => []];
+        }
+        if ($featured) {
+            $shown->prepend($featured);
+        }
+
+        return [
+            'cards' => $this->getCards($shown, (bool) $this->settings->get('ernestdefoe-digest-mail.show_excerpts')),
+            'bestReplies' => $this->getBestReplies($actor, $since, $this->clampedSetting('best_replies', 2, 0, 10)),
+        ];
+    }
+
+    /** The saved email style, or $override when it names a valid one. */
+    public function style(?string $override = null): string
+    {
+        $style = $override ?? $this->settings->get('ernestdefoe-digest-mail.style');
+
+        return $style === 'discourse' ? 'discourse' : 'classic';
+    }
+
+    public function popularCount(): int
+    {
+        return $this->clampedSetting('popular_count', 3, 0, 10);
+    }
+
+    private function clampedSetting(string $key, int $default, int $min, int $max): int
+    {
+        $value = $this->settings->get('ernestdefoe-digest-mail.'.$key);
+
+        return max($min, min($max, is_numeric($value) ? (int) $value : $default));
     }
 }

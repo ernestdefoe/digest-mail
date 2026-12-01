@@ -5,6 +5,7 @@ namespace Resofire\DigestMail\Query;
 use Carbon\Carbon;
 use Flarum\Discussion\Discussion;
 use Flarum\User\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
 /**
@@ -54,6 +55,8 @@ trait QueriesDiscussions
                 'discussions.title',
                 'discussions.slug',
                 'discussions.comment_count',
+                'discussions.participant_count',
+                'discussions.first_post_id',
                 'discussions.created_at',
                 'discussions.user_id',
                 'discussions.last_posted_user_id',
@@ -86,6 +89,8 @@ trait QueriesDiscussions
                 'discussions.title',
                 'discussions.slug',
                 'discussions.comment_count',
+                'discussions.participant_count',
+                'discussions.first_post_id',
                 'discussions.created_at',
                 'discussions.last_posted_at',
                 'discussions.user_id',
@@ -118,7 +123,7 @@ trait QueriesDiscussions
 
     public function getUnreadDiscussions(User $actor, Carbon $since, int $limit): Collection
     {
-        return Discussion::whereVisibleTo($actor)
+        return $this->unreadQuery($actor, $since)
             ->select([
                 'discussions.id',
                 'discussions.title',
@@ -127,17 +132,28 @@ trait QueriesDiscussions
                 'discussions.created_at',
                 'discussions.user_id',
             ])
+            ->with(['user'])
+            ->orderByDesc('discussions.created_at')
+            ->limit($limit)
+            ->get();
+    }
+
+    /** How many of this period's discussions the member hasn't opened yet. */
+    public function countUnreadDiscussions(User $actor, Carbon $since): int
+    {
+        return $this->unreadQuery($actor, $since)->count();
+    }
+
+    private function unreadQuery(User $actor, Carbon $since): Builder
+    {
+        return Discussion::whereVisibleTo($actor)
             ->leftJoin('discussion_user as du', function ($join) use ($actor) {
                 $join->on('du.discussion_id', '=', 'discussions.id')
                      ->where('du.user_id', '=', $actor->id);
             })
             ->whereNull('du.user_id')
             ->where('discussions.created_at', '>=', $since)
-            ->whereNull('discussions.hidden_at')
-            ->with(['user'])
-            ->orderByDesc('discussions.created_at')
-            ->limit($limit)
-            ->get();
+            ->whereNull('discussions.hidden_at');
     }
 
     // -------------------------------------------------------------------------

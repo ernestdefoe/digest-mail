@@ -34,6 +34,7 @@ class AdminEndpointsTest extends TestCase
             'stats' => ['GET', '/api/ernestdefoe/digest-mail/stats'],
             'subscribers' => ['GET', '/api/ernestdefoe/digest-mail/subscribers?frequency=weekly'],
             'check token' => ['GET', '/api/ernestdefoe/digest-mail/check-token?token='.str_repeat('a', 64)],
+            'preview' => ['GET', '/api/ernestdefoe/digest-mail/preview?style=discourse'],
         ];
     }
 
@@ -63,6 +64,26 @@ class AdminEndpointsTest extends TestCase
         $this->assertSame(['daily' => 0, 'weekly' => 2, 'monthly' => 1], $stats['subscriptions']['by_frequency']);
         $this->assertSame(3, $stats['subscriptions']['total_subscribed']);
         $this->assertNotNull($stats['last_sent']['weekly']);
+    }
+
+    #[Test]
+    public function the_preview_shows_the_digest_in_either_style_without_sending_it()
+    {
+        $this->loadEnglish();
+
+        foreach (['classic' => 'What&#039;s been happening this week', 'discourse' => 'Popular this week'] as $style => $marker) {
+            $response = $this->send($this->requestUrl('GET', '/api/ernestdefoe/digest-mail/preview?frequency=weekly&style='.$style, ['authenticatedAs' => 1]));
+            $html = (string) $response->getBody();
+
+            $this->assertSame(200, $response->getStatusCode(), $html);
+            $this->assertStringStartsWith('text/html', $response->getHeaderLine('Content-Type'));
+            $this->assertStringContainsString("default-src 'none'", $response->getHeaderLine('Content-Security-Policy'));
+            $this->assertStringContainsString($marker, $html, $style);
+            $this->assertStringContainsString('Fresh this week', $html, $style);
+            $this->assertStringNotContainsString('flarumsafevalue', $html, $style);
+        }
+
+        $this->assertSame([], $this->recipients(), 'A preview sends nothing');
     }
 
     #[Test]

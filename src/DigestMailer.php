@@ -6,8 +6,11 @@ use Flarum\Http\UrlGenerator;
 use Flarum\Locale\Translator;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\User\User;
+use Flarum\Mail\SafeSubstitution;
 use Illuminate\Contracts\Mail\Mailer;
+use Illuminate\Contracts\View\Factory as ViewFactory;
 use Illuminate\Mail\Message;
+use Resofire\DigestMail\View\TemplateData;
 
 class DigestMailer
 {
@@ -16,6 +19,8 @@ class DigestMailer
         private UrlGenerator $url,
         private SettingsRepositoryInterface $settings,
         private Translator $translator,
+        private TemplateData $templateData,
+        private ViewFactory $views,
     ) {
     }
 
@@ -162,50 +167,14 @@ class DigestMailer
 
     public function sendToUser(User $user, DigestContent $content, string $unsubscribeToken): void
     {
-        $originalLocale = $this->translator->getLocale();
-        $originalCarbonLocale = \Carbon\Carbon::getLocale();
-        $userLocale = $user->getPreference('locale') ?? $this->settings->get('default_locale') ?? 'en';
-        $this->translator->setLocale($userLocale);
-        // Relative times in the email (diffForHumans) localize off Carbon's
-        // locale, which is independent of the translator — set it too or the
-        // dates stay English while the rest of the digest is translated.
-        \Carbon\Carbon::setLocale($userLocale);
-
-        try {
-            $unsubscribeUrl = $this->url->to('forum')->route('resofire.digest-mail.unsubscribe')
-                .'?token='.urlencode($unsubscribeToken);
-
-            $forumTitle = $this->settings->get('forum_title', 'Forum');
-            $freqKey = 'ernestdefoe-digest-mail.email.frequency.'.$content->frequency;
-            $frequencyLabel = $this->translator->trans($freqKey);
-            if ($frequencyLabel === $freqKey) {
-                $frequencyLabel = $content->frequencyLabel();
-            }
-            $subject = $this->translator->trans(
-                'ernestdefoe-digest-mail.email.subject',
-                ['{forum}' => $forumTitle, '{frequency}' => $frequencyLabel]
-            );
+        $this->asRecipient($user, function () use ($user, $content, $unsubscribeToken) {
+            [$view, $viewData, $subject] = $this->prepare($user, $content, $unsubscribeToken);
 
             $fromAddress = $this->settings->get('mail_from', 'noreply@'.parse_url($this->url->to('forum')->base(), PHP_URL_HOST));
-            $fromName = $this->settings->get('mail_from_name', $forumTitle);
-
-            $secondaryHex = $this->settings->get('theme_secondary_color', '#4f46e5');
-            $darkColors = self::darkColorsFromSecondary($secondaryHex);
-
-            $viewData = [
-                'content' => $content,
-                'user' => $user,
-                'forumTitle' => $forumTitle,
-                'forumUrl' => $this->url->to('forum')->base(),
-                'unsubscribeUrl' => $unsubscribeUrl,
-                'url' => $this->url,
-                'darkColors' => $darkColors,
-                'translator' => $this->translator,
-                'frequencyLabel' => $frequencyLabel,
-            ];
+            $fromName = $this->settings->get('mail_from_name', $viewData['forumTitle']);
 
             $this->mailer->send(
-                'ernestdefoe-digest-mail::emails.digest',
+                $view,
                 $viewData,
                 function (Message $message) use ($user, $subject, $fromAddress, $fromName) {
                     $message
@@ -214,9 +183,88 @@ class DigestMailer
                         ->subject($subject);
                 }
             );
+        });
+    }
+
+    /**
+     * The digest's HTML exactly as it would be mailed, for the admin's browser
+     * preview. Values the mail translator protected are put back the way
+     * Flarum puts them back on a sent message.
+     */
+    public function renderHtml(User $user, DigestContent $content, string $unsubscribeToken): string
+    {
+        return $this->asRecipient($user, function () use ($user, $content, $unsubscribeToken) {
+            [$view, $viewData] = $this->prepare($user, $content, $unsubscribeToken);
+            $html = $this->views->make($view, $viewData)->render();
+
+            return class_exists(SafeSubstitution::class) ? SafeSubstitution::restore($html) : $html;
+        });
+    }
+
+    /**
+     * Run $callback in the recipient's language. Relative times in the email
+     * (diffForHumans) localize off Carbon's locale, which is independent of
+     * the translator, so both are set and both are restored.
+     */
+    private function asRecipient(User $user, callable $callback): mixed
+    {
+        $originalLocale = $this->translator->getLocale();
+        $originalCarbonLocale = \Carbon\Carbon::getLocale();
+        $userLocale = $user->getPreference('locale') ?? $this->settings->get('default_locale') ?? 'en';
+        $this->translator->setLocale($userLocale);
+        \Carbon\Carbon::setLocale($userLocale);
+
+        try {
+            return $callback();
         } finally {
             $this->translator->setLocale($originalLocale);
             \Carbon\Carbon::setLocale($originalCarbonLocale);
         }
+    }
+
+    /** @return array{0: string, 1: array<string, mixed>, 2: string} view name, view data, subject */
+    private function prepare(User $user, DigestContent $content, string $unsubscribeToken): array
+    {
+        $unsubscribeUrl = $this->url->to('forum')->route('resofire.digest-mail.unsubscribe')
+            .'?token='.urlencode($unsubscribeToken);
+
+        $forumTitle = $this->settings->get('forum_title', 'Forum');
+        $freqKey = 'ernestdefoe-digest-mail.email.frequency.'.$content->frequency;
+        $frequencyLabel = $this->translator->trans($freqKey);
+        if ($frequencyLabel === $freqKey) {
+            $frequencyLabel = $content->frequencyLabel();
+        }
+        $subject = $this->translator->trans(
+            'ernestdefoe-digest-mail.email.subject',
+            ['{forum}' => $forumTitle, '{frequency}' => $frequencyLabel]
+        );
+
+        $secondaryHex = $this->settings->get('theme_secondary_color', '#4f46e5');
+        $darkColors = self::darkColorsFromSecondary($secondaryHex);
+        $forumUrl = $this->url->to('forum')->base();
+
+        $viewData = [
+            'content' => $content,
+            'user' => $user,
+            'forumTitle' => $forumTitle,
+            'forumUrl' => $forumUrl,
+            'unsubscribeUrl' => $unsubscribeUrl,
+            'url' => $this->url,
+            'darkColors' => $darkColors,
+            'translator' => $this->translator,
+            'frequencyLabel' => $frequencyLabel,
+        ] + $this->templateData->for($content, $forumUrl, $darkColors);
+
+        $view = 'ernestdefoe-digest-mail::emails.digest';
+        if ($content->style === 'discourse') {
+            $view = 'ernestdefoe-digest-mail::emails.digest-discourse';
+            $accent = (string) $this->settings->get('ernestdefoe-digest-mail.accent_color');
+            $viewData['accentColor'] = preg_match('/^#[0-9a-fA-F]{6}$/', $accent) ? $accent : $viewData['primaryColor'];
+            $viewData['showLogo'] = $this->settings->get('ernestdefoe-digest-mail.header') !== 'title';
+            $popular = $this->settings->get('ernestdefoe-digest-mail.popular_count');
+            $viewData['popularCount'] = max(0, min(10, is_numeric($popular) ? (int) $popular : 3));
+        }
+
+        return [$view, $viewData, $subject];
     }
 }

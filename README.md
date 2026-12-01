@@ -95,6 +95,11 @@ Every email uses a table-based HTML layout that works reliably in all major emai
 
 The email uses your forum's configured brand colours throughout — headings, buttons, and accent elements all pull from your forum's primary and secondary colour settings automatically.
 
+**Two styles:** choose one under **Settings → Email style**.
+
+- **Classic**, the original layout and the default.
+- **Discourse-inspired**: your forum's color carries the logo and the period's numbers (new discussions, replies and how many are unread for that member). The period's busiest discussions get full cards with their tag, the start of the opening post, likes, replies and people. The most-liked replies show in speech bubbles, and the remaining new discussions follow in one compact list. Leaderboard, Badges, Picks and the other integrations appear as cards in the same style. Its settings: header (logo or forum title), accent color for buttons (your forum's primary color when empty), how many popular discussions and best replies to show, and excerpts on or off. Likes and tags appear when flarum/likes and flarum/tags are enabled. Excerpts keep plain text only: spoilers, quotes, code and images are left out.
+
 **Light and dark mode:** If `fof/nightmode` is installed, each subscriber's email theme automatically matches their night mode preference — members who use dark mode receive a dark-themed email. Members who have not set a preference receive the light version. If night mode is not installed, all emails use the light theme.
 
 ---
@@ -149,6 +154,8 @@ Everything related to how the extension uses your server, in one place. The page
 ## Test Send
 
 From the Settings tab, any admin can send a live digest email to any address immediately — without affecting any subscriber records or timestamps. Choose a frequency and an optional theme (light or dark), enter any email address, and click Send. Use this to check your email layout, branding, and content before your first scheduled send goes out.
+
+**Preview in browser** opens your own digest in a new tab exactly as it would be mailed, in the style you've chosen, without sending anything.
 
 ---
 

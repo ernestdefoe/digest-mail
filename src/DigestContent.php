@@ -137,6 +137,27 @@ class DigestContent
 
         /** Ordered list of section keys, e.g. ["discussions","members","stats","badges"] */
         public readonly array $sectionOrder = [],
+
+        /** Email style: 'classic' | 'discourse'. */
+        public readonly string $style = 'classic',
+
+        /**
+         * Discourse-inspired style only: card data per discussion id, for the
+         * discussions shown as cards or in the compact list.
+         *   excerpt — ?string plain text from the first post (null when off)
+         *   likes   — ?int likes on the first post (null without flarum/likes)
+         *   tag     — ?array [ name, color ] primary tag (null without flarum/tags).
+         */
+        public readonly array $cards = [],
+
+        /**
+         * Discourse-inspired style only: the most-liked replies this period.
+         *   Array of [ excerpt, likes, user (?User), discussion, number ].
+         */
+        public readonly array $bestReplies = [],
+
+        /** Discourse-inspired style only: discussions this recipient hasn't opened. */
+        public readonly ?int $unreadCount = null,
     ) {
     }
 
