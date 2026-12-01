@@ -45,7 +45,14 @@
       "optional-dependencies": [
         "flarum/likes",
         "flarum/tags",
-        "ernestdefoe/spoiler-shield"
+        "ernestdefoe/spoiler-shield",
+        "ernestdefoe/giveaways",
+        "ernestdefoe/picks",
+        "fof/badges",
+        "fof/reactions",
+        "huseyinfiliz/awards",
+        "huseyinfiliz/leaderboard",
+        "huseyinfiliz/pickem"
       ]
     }
   },

@@ -499,9 +499,9 @@ ernestdefoe-digest-mail:
       vote: "vote"
       votes: "votes"
     meta:
-      started_by: "Started by {user}"
-      by: "By {user}"
-      last_reply_by: "Last reply by {user}"
+      started_by: "Started by {name}"
+      by: "By {name}"
+      last_reply_by: "Last reply by {name}"
       started: "Started {time_ago}"
       last_activity: "Last activity {time_ago}"
     favorites:

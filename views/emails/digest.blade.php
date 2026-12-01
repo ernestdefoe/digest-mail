@@ -250,7 +250,7 @@ $discRow = function ($disc, string $metaHtml) use ($url, $c, $renderAvatar) {
     @foreach ($content->newDiscussions as $disc)
     @php
         $meta = '';
-        if ($disc->user) $meta .= $tr('ernestdefoe-digest-mail.email.meta.started_by', ['{user}' => '<strong class="t-strong" style="font-weight:500; color:' . $c['text'] . ';">' . e($disc->user->display_name) . '</strong>']) . ' &middot; ';
+        if ($disc->user) $meta .= $tr('ernestdefoe-digest-mail.email.meta.started_by', ['{name}' => '<strong class="t-strong" style="font-weight:500; color:' . $c['text'] . ';">' . e($disc->user->display_name) . '</strong>']) . ' &middot; ';
         $meta .= $disc->comment_count . ' ' . ($disc->comment_count === 1 ? $translator->trans('ernestdefoe-digest-mail.email.units.reply') : $translator->trans('ernestdefoe-digest-mail.email.units.replies'));
     @endphp
     <tr><td class="row-border" style="padding:16px 0; border-bottom:0.5px solid {{ $c['border'] }};">{!! $discRow($disc, $meta) !!}</td></tr>
@@ -265,7 +265,7 @@ $discRow = function ($disc, string $metaHtml) use ($url, $c, $renderAvatar) {
     @foreach ($content->hotDiscussions as $disc)
     @php
         $meta = $disc->comment_count . ' ' . ($disc->comment_count === 1 ? $translator->trans('ernestdefoe-digest-mail.email.units.reply') : $translator->trans('ernestdefoe-digest-mail.email.units.replies'));
-        if ($disc->lastPostedUser) $meta .= ' &middot; ' . $tr('ernestdefoe-digest-mail.email.meta.last_reply_by', ['{user}' => '<strong class="t-strong" style="font-weight:500; color:' . $c['text'] . ';">' . e($disc->lastPostedUser->display_name) . '</strong>']);
+        if ($disc->lastPostedUser) $meta .= ' &middot; ' . $tr('ernestdefoe-digest-mail.email.meta.last_reply_by', ['{name}' => '<strong class="t-strong" style="font-weight:500; color:' . $c['text'] . ';">' . e($disc->lastPostedUser->display_name) . '</strong>']);
         if ($disc->last_posted_at) $meta .= ' &middot; ' . e($disc->last_posted_at->diffForHumans());
     @endphp
     <tr><td class="row-border" style="padding:16px 0; border-bottom:0.5px solid {{ $c['border'] }};">{!! $discRow($disc, $meta) !!}</td></tr>
@@ -280,7 +280,7 @@ $discRow = function ($disc, string $metaHtml) use ($url, $c, $renderAvatar) {
     @foreach ($content->unreadDiscussions as $disc)
     @php
         $meta = '';
-        if ($disc->user) $meta .= $tr('ernestdefoe-digest-mail.email.meta.by', ['{user}' => '<strong class="t-strong" style="font-weight:500; color:' . $c['text'] . ';">' . e($disc->user->display_name) . '</strong>']) . ' &middot; ';
+        if ($disc->user) $meta .= $tr('ernestdefoe-digest-mail.email.meta.by', ['{name}' => '<strong class="t-strong" style="font-weight:500; color:' . $c['text'] . ';">' . e($disc->user->display_name) . '</strong>']) . ' &middot; ';
         $meta .= $disc->comment_count . ' ' . ($disc->comment_count === 1 ? $translator->trans('ernestdefoe-digest-mail.email.units.reply') : $translator->trans('ernestdefoe-digest-mail.email.units.replies'));
         $meta .= ' &middot; ' . $tr('ernestdefoe-digest-mail.email.meta.started', ['{time_ago}' => e($disc->created_at->diffForHumans())]);
     @endphp
