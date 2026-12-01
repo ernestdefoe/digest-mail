@@ -95,4 +95,43 @@ class UnsubscribeTest extends TestCase
 
         $this->assertCount(1, $lookups);
     }
+
+    private function oneClick(string $token): \Psr\Http\Message\ResponseInterface
+    {
+        // As a mail client sends it (RFC 8058): no session, no CSRF token.
+        return $this->send(
+            $this->requestUrl('POST', '/digest/unsubscribe?token='.$token)
+                ->withHeader('Content-Type', 'application/x-www-form-urlencoded')
+                ->withParsedBody(['List-Unsubscribe' => 'One-Click'])
+        );
+    }
+
+    #[Test]
+    public function one_click_unsubscribes_without_a_login_and_can_be_repeated()
+    {
+        $this->assertSame('weekly', $this->frequency(3));
+
+        $response = $this->oneClick($this->token);
+        $this->assertSame(200, $response->getStatusCode(), (string) $response->getBody());
+        $this->assertNull($this->frequency(3), 'Digest switched off');
+        $this->assertSame('', (string) $response->getBody());
+
+        $again = $this->oneClick($this->token);
+        $this->assertSame(200, $again->getStatusCode(), 'A repeat is harmless');
+        $this->assertNull($this->frequency(3));
+    }
+
+    #[Test]
+    public function one_click_answers_a_bad_or_expired_token_the_same_way_and_changes_nothing()
+    {
+        $expired = $this->oneClick(str_repeat('d', 64));
+        $made_up = $this->oneClick(str_repeat('e', 64));
+
+        foreach ([$expired, $made_up] as $response) {
+            $this->assertSame(200, $response->getStatusCode());
+            $this->assertSame('', (string) $response->getBody());
+        }
+        $this->assertSame('monthly', $this->frequency(6), 'The expired token changed nothing');
+        $this->assertSame('weekly', $this->frequency(3));
+    }
 }

@@ -15,6 +15,7 @@ use Resofire\DigestMail\Api\Controller\SendTestDigestController;
 use Resofire\DigestMail\Api\ForumResourceFields;
 use Resofire\DigestMail\Console\EnqueueDigestCommand;
 use Resofire\DigestMail\Console\SendDigestCommand;
+use Resofire\DigestMail\Controller\OneClickUnsubscribeController;
 use Resofire\DigestMail\Controller\UnsubscribeController;
 use Resofire\DigestMail\Listener\SetNewUserDigestPreference;
 
@@ -113,7 +114,18 @@ return [
             '/digest/unsubscribe',
             'resofire.digest-mail.unsubscribe',
             UnsubscribeController::class
+        )
+        // POST to the same address: one-click unsubscribe from the mail
+        // client (RFC 8058, the List-Unsubscribe-Post header). Mail clients
+        // send no CSRF token, so the route is exempt below; the token is the proof.
+        ->post(
+            '/digest/unsubscribe',
+            'resofire.digest-mail.unsubscribe.one-click',
+            OneClickUnsubscribeController::class
         ),
+
+    (new Extend\Csrf())
+        ->exemptRoute('resofire.digest-mail.unsubscribe.one-click'),
 
     // -------------------------------------------------------------------------
     // API route — test send

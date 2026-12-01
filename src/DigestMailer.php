@@ -173,14 +173,22 @@ class DigestMailer
             $fromAddress = $this->settings->get('mail_from', 'noreply@'.parse_url($this->url->to('forum')->base(), PHP_URL_HOST));
             $fromName = $this->settings->get('mail_from_name', $viewData['forumTitle']);
 
+            $unsubscribeUrl = $viewData['unsubscribeUrl'];
+
             $this->mailer->send(
                 $view,
                 $viewData,
-                function (Message $message) use ($user, $subject, $fromAddress, $fromName) {
+                function (Message $message) use ($user, $subject, $fromAddress, $fromName, $unsubscribeUrl) {
                     $message
                         ->from($fromAddress, $fromName)
                         ->to($user->email, $user->display_name)
                         ->subject($subject);
+
+                    // One-click unsubscribe (RFC 8058), which Gmail and Yahoo
+                    // expect from bulk mail: the client POSTs to the same link.
+                    $headers = $message->getSymfonyMessage()->getHeaders();
+                    $headers->addTextHeader('List-Unsubscribe', '<'.$unsubscribeUrl.'>');
+                    $headers->addTextHeader('List-Unsubscribe-Post', 'List-Unsubscribe=One-Click');
                 }
             );
         });

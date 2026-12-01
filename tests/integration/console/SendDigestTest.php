@@ -51,6 +51,8 @@ class SendDigestTest extends ConsoleTestCase
         $this->assertStringContainsString('Fresh this week', $html);
         $this->assertStringNotContainsString('Hidden by a moderator', $html);
         $this->assertStringContainsString('/digest/unsubscribe?token=', $html);
+        $this->assertMatchesRegularExpression('#^<https?://[^>]+/digest/unsubscribe\?token=[0-9a-f]{64}>$#', self::$sent[0]['unsubscribe'], 'One-click unsubscribe header');
+        $this->assertSame('List-Unsubscribe=One-Click', self::$sent[0]['unsubscribe_post']);
 
         $this->assertNotNull($this->lastSent(3), 'Stamped so the next minute does not send it again');
         $this->assertNull($this->lastSent(4));

@@ -12,7 +12,7 @@ use Illuminate\Mail\Events\MessageSent;
  */
 trait SeedsDigest
 {
-    /** @var list<array{to: string, subject: string, html: string}> */
+    /** @var list<array{to: string, subject: string, html: string, unsubscribe: string, unsubscribe_post: string}> */
     public static array $sent = [];
 
     protected function seedDigest(): void
@@ -27,6 +27,8 @@ trait SeedsDigest
                     'to' => $event->message->getTo()[0]->getAddress(),
                     'subject' => (string) $event->message->getSubject(),
                     'html' => (string) $event->message->getHtmlBody(),
+                    'unsubscribe' => (string) $event->message->getHeaders()->get('List-Unsubscribe')?->getBodyAsString(),
+                    'unsubscribe_post' => (string) $event->message->getHeaders()->get('List-Unsubscribe-Post')?->getBodyAsString(),
                 ];
             })
         );
